@@ -1,1 +1,1635 @@
 
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MINH VĨ • PRESENTATION 2026 — Tự tin – Sáng tạo – Chinh phục</title>
+
+  <!-- Google Fonts: Inter & Times New Roman fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Times New Roman"', 'Times', 'serif'],
+          },
+          colors: {
+            navy: {
+              950: '#071024',
+              900: '#0B1936',
+              800: '#132854',
+              700: '#1D3B7A',
+            },
+            royal: {
+              600: '#1D4ED8',
+              500: '#2563EB',
+            },
+            gold: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0B1936;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .aspect-slide {
+      aspect-ratio: 16 / 9;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.3s ease-out forwards;
+    }
+
+    /* Thanh trượt số lượng slide */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #CBD5E1;
+      height: 8px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1D4ED8;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.4);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blue-100 selection:text-navy-900">
+
+  <!-- ==================== 1. STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Logo MINH VĨ -->
+      <a href="#" class="flex items-center gap-2.5 min-w-0 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-black text-sm sm:text-base shadow-md shadow-gold-500/20 shrink-0 group-hover:scale-105 transition-transform">
+          MV
+        </div>
+        <div class="truncate">
+          <span id="nav-brand-name" class="block font-black text-white text-sm sm:text-base tracking-wide leading-tight truncate">MINH VĨ</span>
+          <span class="block text-[10px] sm:text-[11px] font-bold text-gold-400 tracking-widest leading-tight truncate">PRESENTATION • 2026</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-300">
+        <a href="#portfolio" class="hover:text-gold-400 transition-colors">Kho Mẫu</a>
+        <a href="#pricing" class="hover:text-gold-400 transition-colors">Bảng Giá</a>
+        <a href="#process" class="hover:text-gold-400 transition-colors">Quy Trình</a>
+        <a href="#order" class="hover:text-gold-400 transition-colors">Đặt Làm</a>
+      </nav>
+
+      <!-- Nút hành động phải -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Nút Chủ Shop -->
+        <button id="btn-open-owner" type="button" title="Quản lý dành cho Chủ Shop"
+          class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white transition-colors text-xs font-semibold">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Chủ Shop</span>
+        </button>
+
+        <!-- Nút Zalo 0866949300 -->
+        <a id="header-zalo-btn" href="https://zalo.me/0866949300" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 active:scale-95 text-navy-950 font-extrabold text-xs sm:text-sm shadow-md shadow-gold-500/20 transition-all">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span id="header-zalo-text">0866949300</span>
+        </a>
+
+        <!-- Nút Menu Mobile -->
+        <button id="btn-mobile-menu" type="button" aria-label="Mở menu"
+          class="lg:hidden p-2 rounded-xl text-slate-200 hover:bg-white/10 transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-800 border-t border-white/10 px-4 py-3 space-y-1 shadow-xl">
+      <a href="#portfolio" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-100 font-semibold hover:bg-white/10">Kho 15 Mẫu Slide</a>
+      <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-100 font-semibold hover:bg-white/10">Bảng Giá (5K – 7K/slide)</a>
+      <a href="#process" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-100 font-semibold hover:bg-white/10">Quy Trình 4 Bước</a>
+      <a href="#order" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-gold-400 font-bold hover:bg-white/10">Đặt Làm &amp; Tính Tiền Ngay</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white pt-10 pb-14 sm:pt-16 sm:pb-20">
+      <!-- Hiệu ứng ánh sáng nền -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-royal-600/25 blur-3xl rounded-full pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-[300px] h-[200px] bg-gold-500/15 blur-3xl rounded-full pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
+        <!-- Badge PRESENTATION • 2026 -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold-400/40 text-gold-400 text-xs sm:text-sm font-extrabold tracking-widest uppercase mb-4">
+          <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+          <span>PRESENTATION • 2026</span>
+        </div>
+
+        <!-- Tiêu đề lớn MINH VĨ -->
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white">
+          MINH <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-300">VĨ</span>
+        </h1>
+
+        <!-- Slogan -->
+        <p class="mt-2 sm:mt-3 text-lg sm:text-2xl font-bold text-blue-200 tracking-wide">
+          Tự tin – Sáng tạo – Chinh phục
+        </p>
+
+        <!-- Mô tả dịch vụ -->
+        <p class="mt-4 sm:mt-5 text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          Dịch vụ thiết kế slide thuyết trình chuyên nghiệp cho học sinh, sinh viên. 
+          <strong class="text-white">Bố cục hiện đại, chữ to rõ ràng dễ nhìn khi trình chiếu</strong>, hình ảnh sắc nét, giá siêu mềm chỉ từ 
+          <span class="inline-block px-2 py-0.5 rounded-md bg-gold-500/20 text-gold-400 font-extrabold">5K / slide</span>.
+        </p>
+
+        <!-- 2 Nút CTA -->
+        <div class="mt-7 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <a href="#portfolio"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 active:scale-[0.98] text-navy-950 font-extrabold text-base shadow-lg shadow-gold-500/25 transition-all">
+            <i data-lucide="layout-grid" class="w-5 h-5"></i>
+            <span>Xem Kho <span id="hero-tpl-count">15</span> Mẫu Slide</span>
+          </a>
+          <a href="#order"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-[0.98] text-white font-bold text-base border border-white/20 backdrop-blur transition-all">
+            <i data-lucide="sparkles" class="w-5 h-5 text-gold-400"></i>
+            <span>Đặt Làm Ngay</span>
+          </a>
+        </div>
+
+        <!-- 4 Điểm mạnh ngắn gọn -->
+        <div class="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+              <i data-lucide="badge-percent" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-extrabold text-white text-sm sm:text-base">Chỉ từ 5K/slide</div>
+              <div class="text-[11px] sm:text-xs text-slate-300">Giá học sinh – sinh viên</div>
+            </div>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0">
+              <i data-lucide="search-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-extrabold text-white text-sm sm:text-base">7K Trọn Gói</div>
+              <div class="text-[11px] sm:text-xs text-slate-300">Tìm dùm nội dung &amp; ảnh</div>
+            </div>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+              <i data-lucide="monitor-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-extrabold text-white text-sm sm:text-base">Chữ To Rõ Nét</div>
+              <div class="text-[11px] sm:text-xs text-slate-300">Chuẩn trình chiếu 16:9</div>
+            </div>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 sm:p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0">
+              <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-extrabold text-white text-sm sm:text-base">Sửa Miễn Phí</div>
+              <div class="text-[11px] sm:text-xs text-slate-300">Giao PPTX / Canva / PDF</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. KHO MẪU SLIDE (15 MẪU) ==================== -->
+    <section id="portfolio" class="py-12 sm:py-16 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-royal-600 bg-blue-50 px-3 py-1 rounded-full">Kho Mẫu Đa Dạng</span>
+          <h2 class="mt-2.5 text-2xl sm:text-4xl font-black text-navy-900">Kho Mẫu Slide Nổi Bật</h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600">
+            Bấm <strong>"Xem Trước Slide"</strong> để lật xem 4 trang mô phỏng thực tế của từng mẫu trước khi đặt làm.
+          </p>
+        </div>
+
+        <!-- Thanh tìm kiếm theo từ khóa -->
+        <div class="mt-6 max-w-xl mx-auto relative">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input id="search-input" type="text" placeholder="Tìm mẫu theo môn học, chủ đề (VD: KTPL, Miền Tây, AI, Văn học...)"
+            class="w-full pl-11 pr-10 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm transition-all" />
+          <button id="btn-clear-search" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700">
+            <i data-lucide="x-circle" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Bộ lọc danh mục -->
+        <div id="category-filters" class="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 sm:justify-center">
+          <!-- Render bằng JS -->
+        </div>
+
+        <!-- Lưới 15 mẫu slide -->
+        <div id="portfolio-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. BẢNG GIÁ MINH BẠCH & LƯU Ý VIDEO ==================== -->
+    <section id="pricing" class="py-12 sm:py-16 bg-slate-50 border-y border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-gold-600 bg-amber-100 px-3 py-1 rounded-full">Giá Học Sinh – Sinh Viên</span>
+          <h2 class="mt-2.5 text-2xl sm:text-4xl font-black text-navy-900">Bảng Giá Minh Bạch</h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600">Tính tiền theo đúng số slide thực tế — Không phát sinh chi phí ẩn.</p>
+        </div>
+
+        <!-- 2 Gói Dịch Vụ -->
+        <div class="mt-9 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- Gói 1: 5K/slide -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-lg transition-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-royal-600">Gói 1 • Tiết Kiệm</span>
+                <span class="text-xs font-semibold text-slate-500">Khách gửi nội dung</span>
+              </div>
+              <h3 class="mt-4 text-xl sm:text-2xl font-black text-navy-900">CÓ NỘI DUNG SẴN</h3>
+              <div class="mt-3 flex items-baseline gap-1.5">
+                <span id="price-display-5k" class="text-4xl sm:text-5xl font-black text-royal-600">5.000đ</span>
+                <span class="text-base font-semibold text-slate-500">/ slide</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-600">Dành cho bạn đã soạn sẵn chữ/dàn ý, cần thiết kế lại thật đẹp và chuyên nghiệp.</p>
+
+              <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-royal-600 shrink-0 mt-0.5"></i><span>Khách gửi sẵn nội dung cần làm.</span></li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-royal-600 shrink-0 mt-0.5"></i><span>Shop thiết kế bố cục hiện đại, chữ to rõ ràng chuẩn trình chiếu.</span></li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-royal-600 shrink-0 mt-0.5"></i><span>Căn chỉnh hình ảnh sắc nét, hiệu ứng chuyển slide mượt mà.</span></li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-royal-600 shrink-0 mt-0.5"></i><span>Hỗ trợ chỉnh sửa miễn phí, xuất file PowerPoint (.pptx) / Canva / PDF.</span></li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="selectPackageAndScroll('pkg5k')"
+              class="mt-8 w-full py-3.5 px-5 rounded-2xl border-2 border-royal-600 text-royal-600 hover:bg-royal-600 hover:text-white font-extrabold text-sm transition-colors">
+              Chọn Gói 5K / Slide
+            </button>
+          </div>
+
+          <!-- Gói 2: 7K/slide (Phổ biến nhất) -->
+          <div class="relative bg-navy-900 text-white rounded-3xl p-6 sm:p-8 border-2 border-gold-400 shadow-xl shadow-navy-900/20 flex flex-col justify-between">
+            <div class="absolute -top-3.5 right-6">
+              <span class="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-gradient-to-r from-gold-400 to-gold-600 text-navy-950 text-xs font-black uppercase tracking-wide shadow-md">
+                <i data-lucide="flame" class="w-3.5 h-3.5"></i> Phổ Biến Nhất
+              </span>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-gold-500/20 text-gold-400">Gói 2 • Trọn Gói A–Z</span>
+              </div>
+              <h3 class="mt-4 text-xl sm:text-2xl font-black text-white">TÌM NỘI DUNG &amp; ẢNH</h3>
+              <div class="mt-3 flex items-baseline gap-1.5">
+                <span id="price-display-7k" class="text-4xl sm:text-5xl font-black text-gold-400">7.000đ</span>
+                <span class="text-base font-semibold text-slate-300">/ slide</span>
+              </div>
+              <p class="mt-2 text-sm text-slate-300">Chỉ cần đưa tên chủ đề, bên shop lo từ A đến Z siêu nhàn.</p>
+
+              <ul class="mt-6 space-y-3 text-sm text-slate-100">
+                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i><span>Bên shop tìm kiếm, tổng hợp và chắt lọc nội dung dùm luôn.</span></li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i><span>Shop tự tìm bộ ảnh minh họa sắc nét, đúng chủ đề.</span></li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i><span>Thiết kế hoàn chỉnh từ A–Z, có khung giới thiệu thành viên nhóm nếu cần.</span></li>
+                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400 shrink-0 mt-0.5"></i><span>Hỗ trợ chỉnh sửa miễn phí, xuất file PowerPoint (.pptx) / Canva / PDF.</span></li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="selectPackageAndScroll('pkg7k')"
+              class="mt-8 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-extrabold text-sm shadow-lg shadow-gold-500/25 transition-all">
+              Chọn Gói 7K / Slide
+            </button>
+          </div>
+        </div>
+
+        <!-- KHUNG LƯU Ý QUAN TRỌNG VỀ VIDEO -->
+        <div class="mt-7 rounded-2xl bg-amber-50 border-2 border-amber-400 p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-amber-400 text-navy-950 flex items-center justify-center shrink-0 shadow-sm">
+            <i data-lucide="video" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h4 class="font-extrabold text-amber-900 text-sm sm:text-base">Lưu ý quan trọng về chèn Video:</h4>
+            <p class="mt-1 text-xs sm:text-sm text-amber-950/90 leading-relaxed">
+              Shop hỗ trợ chèn và căn chỉnh video vào slide <strong>hoàn toàn miễn phí</strong>. Tuy nhiên, <strong>nếu bài thuyết trình có video, bên khách vui lòng tự tìm và gửi video dùm bên shop nhé!</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. QUY TRÌNH 4 BƯỚC ==================== -->
+    <section id="process" class="py-12 sm:py-16 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-royal-600 bg-blue-50 px-3 py-1 rounded-full">Nhanh Gọn – Uy Tín</span>
+          <h2 class="mt-2.5 text-2xl sm:text-4xl font-black text-navy-900">Quy Trình Đặt Làm 4 Bước</h2>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 font-black flex items-center justify-center mb-3.5">01</div>
+            <h3 class="font-bold text-navy-900 text-base">Chọn mẫu &amp; gói</h3>
+            <p class="mt-1.5 text-sm text-slate-600">Chọn mẫu yêu thích trong kho và gói 5K hoặc 7K/slide phù hợp nhu cầu.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 font-black flex items-center justify-center mb-3.5">02</div>
+            <h3 class="font-bold text-navy-900 text-base">Gửi qua Zalo</h3>
+            <p class="mt-1.5 text-sm text-slate-600">Gửi yêu cầu qua Zalo <strong class="text-navy-900 process-zalo-text">0866949300</strong> (nhớ gửi kèm video nếu bài có chèn video).</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 font-black flex items-center justify-center mb-3.5">03</div>
+            <h3 class="font-bold text-navy-900 text-base">Thiết kế &amp; Duyệt</h3>
+            <p class="mt-1.5 text-sm text-slate-600">Shop tiến hành thiết kế, gửi ảnh từng slide để bạn xem duyệt và sửa miễn phí.</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="w-10 h-10 rounded-xl bg-gold-500 text-navy-950 font-black flex items-center justify-center mb-3.5">04</div>
+            <h3 class="font-bold text-navy-900 text-base">Thanh toán &amp; Nhận file</h3>
+            <p class="mt-1.5 text-sm text-slate-600">Chuyển khoản nhanh gọn và nhận ngay file gốc PPTX / link Canva / PDF hoàn chỉnh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. FORM ĐẶT HÀNG & TỰ ĐỘNG TÍNH TIỀN ==================== -->
+    <section id="order" class="py-12 sm:py-16 bg-slate-50 border-t border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-royal-600 bg-blue-100 px-3 py-1 rounded-full">Tính Tiền Tự Động</span>
+          <h2 class="mt-2.5 text-2xl sm:text-4xl font-black text-navy-900">Đặt Làm Slide Ngay</h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600">Điền thông tin để hệ thống tính tổng tiền và tạo sẵn tin nhắn gửi thẳng Zalo Minh Vĩ.</p>
+        </div>
+
+        <form id="order-form" class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Cột trái: Form nhập -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+            <!-- Họ tên / Lớp -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="customer-name" class="block text-sm font-bold text-navy-900 mb-1.5">Họ tên / Lớp hoặc Nhóm <span class="text-red-500">*</span></label>
+                <input id="customer-name" type="text" required placeholder="VD: Minh Anh - Lớp 11A2 (Nhóm 3)"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm" />
+              </div>
+              <div>
+                <label for="order-deadline" class="block text-sm font-bold text-navy-900 mb-1.5">Hạn chót cần nhận bài</label>
+                <input id="order-deadline" type="text" placeholder="VD: 20h tối mai / Thứ 5"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm" />
+              </div>
+            </div>
+
+            <!-- Chủ đề & Mẫu tham khảo -->
+            <div>
+              <label for="order-topic" class="block text-sm font-bold text-navy-900 mb-1.5">Chủ đề bài thuyết trình <span class="text-red-500">*</span></label>
+              <input id="order-topic" type="text" required placeholder="VD: Phòng chống hạn hán Miền Tây / Kế hoạch mở tiệm trà sữa..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label for="order-template-ref" class="block text-sm font-bold text-navy-900 mb-1.5">Mẫu tham khảo (nếu có)</label>
+              <input id="order-template-ref" type="text" placeholder="Tự động điền khi bấm từ kho mẫu, hoặc để trống"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm" />
+            </div>
+
+            <!-- Chọn gói dịch vụ (Radio Cards) -->
+            <div>
+              <span class="block text-sm font-bold text-navy-900 mb-2">Chọn gói dịch vụ <span class="text-red-500">*</span></span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="relative flex flex-col p-3.5 rounded-2xl border-2 cursor-pointer transition-all has-[:checked]:border-royal-600 has-[:checked]:bg-blue-50/60 border-slate-200 hover:border-slate-300">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-royal-600 text-base" id="radio-price-5k">5.000đ / slide</span>
+                    <input type="radio" name="pkg" value="pkg5k" class="w-4 h-4 accent-royal-600" />
+                  </div>
+                  <span class="text-xs text-slate-600 mt-1 font-medium">Có nội dung sẵn</span>
+                </label>
+
+                <label class="relative flex flex-col p-3.5 rounded-2xl border-2 cursor-pointer transition-all has-[:checked]:border-gold-500 has-[:checked]:bg-amber-50/70 border-slate-200 hover:border-slate-300">
+                  <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-gold-600 text-base" id="radio-price-7k">7.000đ / slide</span>
+                    <input type="radio" name="pkg" value="pkg7k" checked class="w-4 h-4 accent-gold-600" />
+                  </div>
+                  <span class="text-xs text-slate-600 mt-1 font-medium">Shop tìm dùm nội dung &amp; ảnh</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Số lượng slide (Thanh trượt + Nút +/- + Ô nhập số) -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <label for="order-slides-num" class="text-sm font-bold text-navy-900">Số lượng slide</label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="btn-slide-minus" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-bold text-navy-900 hover:bg-slate-100 active:scale-95">-</button>
+                  <input id="order-slides-num" type="number" min="1" max="100" value="10"
+                    class="w-16 text-center py-1 rounded-lg border border-slate-300 font-extrabold text-navy-900 text-sm bg-white" />
+                  <button type="button" id="btn-slide-plus" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-bold text-navy-900 hover:bg-slate-100 active:scale-95">+</button>
+                </div>
+              </div>
+              <input id="order-slides-range" type="range" min="3" max="40" value="10" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>3 slide</span>
+                <span>20 slide</span>
+                <span>40 slide</span>
+              </div>
+            </div>
+
+            <!-- Định dạng file & Tùy chọn Video -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="order-format" class="block text-sm font-bold text-navy-900 mb-1.5">Định dạng file muốn nhận</label>
+                <select id="order-format" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-royal-600 outline-none text-sm font-medium">
+                  <option value="PowerPoint (.pptx)">PowerPoint (.pptx)</option>
+                  <option value="Canva (Link chỉnh sửa)">Canva (Link chỉnh sửa)</option>
+                  <option value="PDF">PDF</option>
+                  <option value="PowerPoint (.pptx) + PDF" selected>PowerPoint (.pptx) + PDF</option>
+                </select>
+              </div>
+              <div class="flex flex-col justify-end">
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer">
+                  <input id="opt-has-video" type="checkbox" class="w-5 h-5 rounded accent-gold-600" />
+                  <span class="text-sm font-bold text-navy-900">Bài có chèn Video</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Dòng nhắc nhở khi tích chọn Video -->
+            <div id="video-reminder-box" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm font-medium flex items-start gap-2.5 animate-fade-up">
+              <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+              <span>Nhớ tự tìm sẵn video và gửi qua Zalo <strong class="reminder-zalo-text">0866949300</strong> dùm shop nhé! Shop hỗ trợ chèn hoàn toàn miễn phí.</span>
+            </div>
+
+            <!-- Ghi chú thêm -->
+            <div>
+              <label for="order-note" class="block text-sm font-bold text-navy-900 mb-1.5">Ghi chú thêm</label>
+              <textarea id="order-note" rows="2" placeholder="VD: Dùng font Times New Roman, tông màu xanh dương, tên thành viên nhóm..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-royal-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm resize-none"></textarea>
+            </div>
+          </div>
+
+          <!-- Cột phải: Hộp Tạm Tính Real-Time -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24 bg-navy-900 text-white rounded-3xl p-6 sm:p-7 shadow-xl border border-white/10">
+            <div class="flex items-center gap-3 pb-4 border-b border-white/10">
+              <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+                <i data-lucide="calculator" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-extrabold text-base">Hộp Tạm Tính Chi Phí</h3>
+                <p class="text-xs text-slate-400">Cập nhật tự động theo số slide</p>
+              </div>
+            </div>
+
+            <div class="py-5 space-y-3 text-sm border-b border-white/10">
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-300">Gói đã chọn:</span>
+                <span id="summary-pkg-label" class="font-bold text-right text-gold-400">Tìm nội dung &amp; ảnh</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-300">Đơn giá:</span>
+                <span id="summary-unit-price" class="font-bold">7.000đ / slide</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-300">Số lượng slide:</span>
+                <span id="summary-slide-qty" class="font-bold">10 slide</span>
+              </div>
+              <div class="flex justify-between gap-2 text-xs text-slate-400 pt-1">
+                <span>Phép tính:</span>
+                <span id="summary-formula">7.000đ × 10 slide</span>
+              </div>
+            </div>
+
+            <div class="py-5 flex items-baseline justify-between">
+              <span class="text-slate-300 font-semibold">Tổng tiền dự kiến:</span>
+              <span id="summary-total" class="text-3xl sm:text-4xl font-black text-gold-400">70.000đ</span>
+            </div>
+
+            <button type="submit"
+              class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 active:scale-[0.98] text-navy-950 font-black text-sm sm:text-base shadow-lg shadow-gold-500/25 flex items-center justify-center gap-2 transition-all">
+              <i data-lucide="copy-check" class="w-5 h-5"></i>
+              <span>Sao Chép Đơn &amp; Mở Zalo (<span class="btn-zalo-text">0866949300</span>)</span>
+            </button>
+
+            <p class="mt-3 text-center text-xs text-slate-400">
+              Xem ảnh duyệt slide ưng ý mới thanh toán • Hỗ trợ chỉnh sửa miễn phí.
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER & THANH TOÁN ==================== -->
+  <footer class="bg-navy-950 text-slate-300 pt-12 pb-24 sm:pb-12 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pb-8 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 font-black flex items-center justify-center">MV</div>
+            <div>
+              <span class="block font-black text-white text-lg tracking-wide">MINH VĨ</span>
+              <span class="block text-[11px] font-bold text-gold-400 tracking-widest">PRESENTATION • 2026</span>
+            </div>
+          </div>
+          <p class="mt-3 text-sm font-semibold text-blue-200">Tự tin – Sáng tạo – Chinh phục</p>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-400 max-w-md leading-relaxed">
+            Chuyên thiết kế slide thuyết trình đẹp, sắc nét, chữ to rõ chuẩn trình chiếu cho học sinh – sinh viên với mức giá siêu hợp lý.
+          </p>
+        </div>
+
+        <!-- Thông tin thanh toán -->
+        <div class="bg-white/5 rounded-2xl p-5 border border-white/10">
+          <h3 class="font-bold text-white text-sm flex items-center gap-2">
+            <i data-lucide="wallet" class="w-4 h-4 text-gold-400"></i>
+            <span>Thông tin thanh toán</span>
+          </h3>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-pink-500/20 text-pink-300 text-xs font-bold">MoMo</span>
+            <span class="px-2.5 py-1 rounded-lg bg-blue-500/20 text-blue-300 text-xs font-bold">ZaloPay</span>
+            <span class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 text-xs font-bold">Viettel Money</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">Ngân hàng</span>
+          </div>
+          <div class="mt-3.5 flex items-center justify-between gap-2 bg-navy-900 p-3 rounded-xl border border-white/10">
+            <span id="footer-payment-text" class="text-xs sm:text-sm font-bold text-white truncate">MoMo / ZaloPay: 0866949300 — MINH VĨ</span>
+            <button id="btn-copy-payment" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-gold-500 text-navy-950 font-extrabold text-xs hover:bg-gold-400 transition-colors">
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs sm:text-sm text-slate-400">
+        <strong class="text-white">MINH VĨ • PRESENTATION 2026</strong> — Tự tin – Sáng tạo – Chinh phục | Zalo: <a id="footer-zalo-link" href="https://zalo.me/0866949300" target="_blank" class="text-gold-400 font-bold hover:underline">0866949300</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING ZALO BUTTON ==================== -->
+  <a id="floating-zalo" href="https://zalo.me/0866949300" target="_blank" rel="noopener noreferrer"
+    class="fixed bottom-5 right-4 sm:right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-royal-600 hover:bg-royal-500 active:scale-95 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-blue-900/40 border border-white/20 transition-all">
+    <i data-lucide="message-circle" class="w-5 h-5 text-gold-400"></i>
+    <span>Zalo: <span id="floating-zalo-text">0866949300</span></span>
+  </a>
+
+  <!-- ==================== MODAL 1: XEM TRƯỚC 4 SLIDE TƯƠNG TÁC ==================== -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/85 backdrop-blur-sm p-3 sm:p-6">
+    <div class="bg-white rounded-3xl w-full max-w-4xl overflow-hidden shadow-2xl animate-fade-up flex flex-col max-h-[92vh]">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span id="modal-slide-cat" class="text-[11px] font-extrabold uppercase tracking-wider text-royal-600 bg-blue-50 px-2.5 py-0.5 rounded-full">Danh mục</span>
+          <h3 id="modal-slide-title" class="font-extrabold text-navy-900 text-sm sm:text-lg truncate mt-1">Tiêu đề mẫu</h3>
+        </div>
+        <button id="btn-close-preview" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-navy-900 shrink-0">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Khung 16:9 hỗ trợ vuốt trái/phải -->
+      <div class="p-3.5 sm:p-6 bg-slate-100 overflow-y-auto flex-1 flex flex-col items-center justify-center">
+        <div id="slide-stage" class="w-full max-w-3xl aspect-slide rounded-2xl overflow-hidden shadow-xl border border-slate-200 relative bg-white select-none touch-pan-y">
+          <!-- Render slide bằng JS -->
+        </div>
+
+        <div class="mt-4 w-full max-w-3xl flex items-center justify-between gap-3">
+          <button id="btn-prev-slide" type="button"
+            class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-navy-900 font-bold text-xs sm:text-sm shadow-sm">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>Trước</span>
+          </button>
+
+          <div class="flex flex-col items-center gap-1">
+            <div id="slide-dots" class="flex items-center gap-2"></div>
+            <span class="text-[10px] text-slate-400">Vuốt trái/phải hoặc bấm nút để lật trang</span>
+          </div>
+
+          <button id="btn-next-slide" type="button"
+            class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-navy-900 font-bold text-xs sm:text-sm shadow-sm">
+            <span>Sau</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-6 py-3.5 border-t border-slate-200 bg-white flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-slate-600 font-medium">
+          Số slide tham khảo: <strong id="modal-slide-count" class="text-navy-900">10 slide</strong> • Giá từ <strong class="text-royal-600">5K/slide</strong>
+        </div>
+        <button id="btn-order-this-template" type="button"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-extrabold text-sm shadow-md flex items-center justify-center gap-2 transition-all">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>Đặt Làm Giống Mẫu Này</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: XÁC NHẬN ĐƠN ZALO ==================== -->
+  <div id="zalo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/85 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl animate-fade-up">
+      <div class="px-5 py-4 bg-navy-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400"></i>
+          <h3 class="font-extrabold text-base">Đã sao chép đơn hàng!</h3>
+        </div>
+        <button id="btn-close-zalo" type="button" class="p-1 rounded-lg hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5">
+        <p class="text-xs sm:text-sm text-slate-600 mb-3">
+          Nội dung đơn đã được tự động sao chép. Bạn chỉ cần bấm <strong>"Mở Zalo dán gửi ngay"</strong> nhé!
+        </p>
+        <textarea id="zalo-order-text" readonly rows="10"
+          class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-mono text-navy-900 focus:outline-none resize-none"></textarea>
+
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="btn-copy-order-again" type="button"
+            class="py-3 px-4 rounded-xl border-2 border-navy-900 text-navy-900 hover:bg-slate-100 font-bold text-sm flex items-center justify-center gap-2">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Sao chép lại</span>
+          </button>
+          <a id="btn-open-zalo-chat" href="https://zalo.me/0866949300" target="_blank" rel="noopener noreferrer"
+            class="py-3 px-4 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Mở Zalo dán gửi ngay</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: QUẢN LÝ CHỦ SHOP (MINH VĨ) ==================== -->
+  <div id="owner-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/85 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl animate-fade-up flex flex-col max-h-[92vh]">
+      <div class="px-5 py-4 bg-navy-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="settings" class="w-5 h-5 text-gold-400"></i>
+          <h3 class="font-extrabold text-base">Quản Lý Chủ Shop — MINH VĨ</h3>
+        </div>
+        <button id="btn-close-owner" type="button" class="p-1.5 rounded-xl hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-6">
+        <!-- Phần 1: Cài đặt Zalo, Giá & Thanh toán -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-black uppercase tracking-wider text-royal-600">1. Cài đặt Zalo, Giá &amp; Thanh toán</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Số Zalo</label>
+              <input id="owner-zalo" type="tel" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Giá gói 1 (VNĐ)</label>
+              <input id="owner-price-5k" type="number" step="500" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Giá gói 2 (VNĐ)</label>
+              <input id="owner-price-7k" type="number" step="500" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Thông tin nhận tiền (MoMo / ZaloPay / Ngân hàng)</label>
+            <input id="owner-payment" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <button id="btn-save-owner" type="button"
+            class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm">
+            Lưu cài đặt Shop
+          </button>
+        </div>
+
+        <hr class="border-slate-200" />
+
+        <!-- Phần 2: Thêm mẫu slide mới -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-black uppercase tracking-wider text-gold-600">2. Thêm mẫu Slide mới</h4>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tên mẫu Slide</label>
+            <input id="new-tpl-title" type="text" placeholder="VD: Khởi nghiệp Nông sản Sạch Miền Tây" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Danh mục</label>
+              <select id="new-tpl-cat" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                <option value="Kinh Doanh & KTPL">Kinh Doanh & KTPL</option>
+                <option value="Địa Lí & Môi Trường">Địa Lí & Môi Trường</option>
+                <option value="Văn - Sử - Địa Phương">Văn - Sử - Địa Phương</option>
+                <option value="Khoa Học & Công Nghệ">Khoa Học & Công Nghệ</option>
+                <option value="Kỹ Năng & Đời Sống">Kỹ Năng & Đời Sống</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Số slide</label>
+              <input id="new-tpl-slides" type="number" min="4" max="50" value="10" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mô tả ngắn</label>
+            <input id="new-tpl-desc" type="text" placeholder="VD: Bố cục hiện đại, chữ to rõ dễ đọc..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Dán link ảnh bìa (tùy chọn)</label>
+              <input id="new-tpl-img-url" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Hoặc chọn ảnh từ điện thoại</label>
+              <input id="new-tpl-img-file" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-royal-600 file:font-bold" />
+            </div>
+          </div>
+          <button id="btn-add-tpl" type="button"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-navy-950 font-extrabold text-sm">
+            + Thêm mẫu vào Kho Slide
+          </button>
+        </div>
+
+        <hr class="border-slate-200" />
+
+        <!-- Phần 3: Xóa mẫu / Khôi phục 15 mẫu mặc định -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-black uppercase tracking-wider text-slate-600">3. Danh sách mẫu hiện có (<span id="owner-tpl-count">15</span>)</h4>
+            <button id="btn-reset-default" type="button" class="text-xs font-bold text-red-600 hover:underline">
+              Khôi phục 15 mẫu mặc định
+            </button>
+          </div>
+          <div id="owner-tpl-list" class="max-h-44 overflow-y-auto space-y-1.5 pr-1">
+            <!-- Render bằng JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-3 rounded-2xl bg-navy-900 text-white text-xs sm:text-sm font-bold shadow-2xl border border-gold-400/30">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i>
+    <span id="toast-message">Thành công!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. CẤU HÌNH MẶC ĐỊNH MINH VĨ
+    const DEFAULT_CONFIG = {
+      zalo: '0866949300',
+      price5k: 5000,
+      price7k: 7000,
+      payment: 'MoMo / ZaloPay: 0866949300 — MINH VĨ'
+    };
+
+    // 2. KHO 15 MẪU SLIDE ĐA DẠNG CHỦ ĐỀ
+    const DEFAULT_TEMPLATES = [
+      {
+        id: 'mv-1',
+        title: 'Kế Hoạch Kinh Doanh Shop Thời Trang Hiện Đại',
+        category: 'Kinh Doanh & KTPL',
+        slides: 8,
+        badge: 'Chuẩn 5 bước KTPL',
+        desc: 'Định vị thương hiệu Local Brand, phân tích khách hàng trẻ & kế hoạch vốn.',
+        img: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-navy-900 to-blue-800',
+        fontSerif: false,
+        bullets: ['Xác định ý tưởng & phân khúc khách hàng Gen Z', 'Phân tích SWOT & nguồn hàng tối ưu chi phí', 'Kế hoạch Marketing TikTok Shop & dự toán lợi nhuận']
+      },
+      {
+        id: 'mv-2',
+        title: 'Mô Hình Khởi Nghiệp Tiệm Rửa & Chăm Sóc Xe',
+        category: 'Kinh Doanh & KTPL',
+        slides: 10,
+        badge: 'Chuẩn 7 bước KTPL',
+        desc: 'Lộ trình mở tiệm rửa xe chuyên nghiệp, bảng chi phí thiết bị & hoàn vốn.',
+        img: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-slate-900 to-blue-900',
+        fontSerif: false,
+        bullets: ['Khảo sát mặt bằng & nhu cầu chăm sóc xe khu vực', 'Dự toán chi phí máy móc, nhân sự và vận hành', 'Chiến lược giữ chân khách hàng bằng thẻ thành viên']
+      },
+      {
+        id: 'mv-3',
+        title: 'Kế Hoạch Mở Tiệm Trà Sữa & Ăn Vặt Học Đường',
+        category: 'Kinh Doanh & KTPL',
+        slides: 9,
+        badge: 'Kinh doanh trẻ',
+        desc: 'Menu bắt trend, tính giá vốn trên từng ly & chiến lược thu hút học sinh.',
+        img: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-amber-800 to-navy-900',
+        fontSerif: false,
+        bullets: ['Xây dựng menu trà sữa & đồ ăn vặt giá học sinh', 'Tính toán giá vốn nguyên liệu & điểm hòa vốn', 'Khuyến mãi khai trương & bán hàng mang đi']
+      },
+      {
+        id: 'mv-4',
+        title: 'Phòng Chống Hạn Hán & Xâm Nhập Mặn Miền Tây',
+        category: 'Địa Lí & Môi Trường',
+        slides: 10,
+        badge: 'Thực tế ĐBSCL',
+        desc: 'Thực trạng hạn mặn ĐBSCL, tác động nông nghiệp & giải pháp trữ nước ngọt.',
+        img: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-teal-900 to-navy-900',
+        fontSerif: false,
+        bullets: ['Nguyên nhân và diễn biến hạn mặn tại Miền Tây', 'Ảnh hưởng đến sản xuất lúa, cây ăn trái & đời sống', 'Giải pháp công trình ngăn mặn & chuyển đổi cây trồng']
+      },
+      {
+        id: 'mv-5',
+        title: 'Biến Đổi Khí Hậu & Năng Lượng Tái Tạo Xanh',
+        category: 'Địa Lí & Môi Trường',
+        slides: 10,
+        badge: 'Phát triển xanh',
+        desc: 'Xu hướng điện mặt trời, điện gió và cam kết giảm phát thải khí nhà kính.',
+        img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-emerald-900 to-navy-900',
+        fontSerif: false,
+        bullets: ['Thực trạng nóng lên toàn cầu & nước biển dâng', 'Tiềm năng điện gió & điện mặt trời tại Việt Nam', 'Hành động của giới trẻ hướng tới tương lai xanh']
+      },
+      {
+        id: 'mv-6',
+        title: 'Ô Nhiễm Nhựa & Lối Sống Xanh Bền Vững',
+        category: 'Địa Lí & Môi Trường',
+        slides: 8,
+        badge: 'Bảo vệ môi trường',
+        desc: 'Thực trạng rác thải nhựa dùng một lần & nguyên tắc 3R trong trường học.',
+        img: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-cyan-900 to-navy-900',
+        fontSerif: false,
+        bullets: ['Con số báo động về rác thải nhựa đại dương', 'Áp dụng nguyên tắc 3R: Giảm thiểu – Tái sử dụng – Tái chế', 'Phong trào nói không với nhựa dùng một lần']
+      },
+      {
+        id: 'mv-7',
+        title: 'Âm Nhạc & Văn Hóa: Sóc Sờ Bai Sóc Trăng',
+        category: 'Văn - Sử - Địa Phương',
+        slides: 9,
+        badge: 'Có khung giới thiệu nhóm',
+        desc: 'Nét đẹp văn hóa Khmer Nam Bộ, âm nhạc dân gian & lễ hội truyền thống.',
+        img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-amber-900 to-navy-900',
+        fontSerif: false,
+        bullets: ['Giới thiệu thành viên nhóm & xuất xứ ca khúc', 'Giai điệu ngũ âm và vẻ đẹp văn hóa Sóc Trăng', 'Ý nghĩa bảo tồn bản sắc văn hóa địa phương']
+      },
+      {
+        id: 'mv-8',
+        title: 'Phân Tích Tác Phẩm Văn Học Việt Nam',
+        category: 'Văn - Sử - Địa Phương',
+        slides: 10,
+        badge: 'Times New Roman sang trọng',
+        desc: 'Bố cục văn chương tinh tế, trích dẫn nổi bật với font Times New Roman chuẩn.',
+        img: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-stone-800 to-navy-900',
+        fontSerif: true,
+        bullets: ['Tác giả, hoàn cảnh sáng tác & giá trị hiện thực', 'Phân tích diễn biến tâm lý nhân vật trọng tâm', 'Nghệ thuật trần thuật & thông điệp nhân đạo']
+      },
+      {
+        id: 'mv-9',
+        title: 'Dòng Chảy Lịch Sử & Chiến Dịch Hào Hùng',
+        category: 'Văn - Sử - Địa Phương',
+        slides: 12,
+        badge: 'Timeline lịch sử',
+        desc: 'Trình bày các mốc sự kiện theo dòng thời gian trực quan, dễ nhớ dễ thuộc.',
+        img: 'https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-red-950 to-navy-900',
+        fontSerif: true,
+        bullets: ['Bối cảnh lịch sử và nguyên nhân bùng nổ', 'Diễn biến các mốc thời gian chiến dịch quan trọng', 'Ý nghĩa lịch sử và bài học cho thế hệ hôm nay']
+      },
+      {
+        id: 'mv-10',
+        title: 'Du Lịch Sinh Thái & Ẩm Thực Miền Tây Nam Bộ',
+        category: 'Văn - Sử - Địa Phương',
+        slides: 9,
+        badge: 'Sông nước Nam Bộ',
+        desc: 'Khám phá chợ nổi, miệt vườn cây trái và tinh hoa ẩm thực dân dã Miền Tây.',
+        img: 'https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-emerald-900 to-teal-950',
+        fontSerif: false,
+        bullets: ['Nét độc đáo của văn hóa chợ nổi & miệt vườn', 'Đặc sản ẩm thực trứ danh vùng sông nước', 'Giải pháp phát triển du lịch sinh thái bền vững']
+      },
+      {
+        id: 'mv-11',
+        title: 'Mạch Điện Chiếu Sáng & Công Nghệ Kỹ Thuật',
+        category: 'Khoa Học & Công Nghệ',
+        slides: 8,
+        badge: 'Sơ đồ rõ nét',
+        desc: 'Nguyên lý hoạt động mạch điện, ký hiệu sơ đồ chuẩn và an toàn điện.',
+        img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-blue-950 to-indigo-900',
+        fontSerif: false,
+        bullets: ['Cấu tạo và nguyên lý làm việc của mạch chiếu sáng', 'Quy trình lắp đặt & kiểm tra thông mạch', 'Quy tắc an toàn điện trong gia đình & thực hành']
+      },
+      {
+        id: 'mv-12',
+        title: 'Trí Tuệ Nhân Tạo (AI) Trong Học Tập & Đời Sống',
+        category: 'Khoa Học & Công Nghệ',
+        slides: 10,
+        badge: 'Công nghệ 2026',
+        desc: 'Ứng dụng AI hỗ trợ học tập thông minh, cơ hội nghề nghiệp và đạo đức số.',
+        img: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-indigo-950 to-navy-900',
+        fontSerif: false,
+        bullets: ['AI là gì và cách AI thay đổi phương pháp học tập', 'Các công cụ AI hữu ích cho học sinh, sinh viên', 'Sử dụng AI có trách nhiệm và bảo mật thông tin']
+      },
+      {
+        id: 'mv-13',
+        title: 'Hệ Sinh Thái & Di Truyền Học Hiện Đại',
+        category: 'Khoa Học & Công Nghệ',
+        slides: 10,
+        badge: 'Sinh học trực quan',
+        desc: 'Cấu trúc ADN, quy luật di truyền và sự cân bằng của các quần xã sinh vật.',
+        img: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-teal-950 to-blue-950',
+        fontSerif: false,
+        bullets: ['Cấu trúc phân tử ADN và cơ chế nhân đôi', 'Ứng dụng công nghệ sinh học trong y học & nông nghiệp', 'Bảo vệ đa dạng sinh học và cân bằng hệ sinh thái']
+      },
+      {
+        id: 'mv-14',
+        title: 'Kỹ Năng Quản Lý Thời Gian & Sức Khỏe Học Đường',
+        category: 'Kỹ Năng & Đời Sống',
+        slides: 8,
+        badge: 'Kỹ năng mềm',
+        desc: 'Phương pháp Pomodoro, ma trận Eisenhower & cân bằng học tập – nghỉ ngơi.',
+        img: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-blue-900 to-navy-950',
+        fontSerif: false,
+        bullets: ['Nhận diện nguyên nhân gây trì hoãn ở học sinh', 'Áp dụng ma trận quản lý thời gian & Pomodoro', 'Xây dựng thói quen ngủ đủ giấc và giữ tinh thần tích cực']
+      },
+      {
+        id: 'mv-15',
+        title: 'Định Hướng Nghề Nghiệp & Chọn Ngành Tương Lai 2026',
+        category: 'Kỹ Năng & Đời Sống',
+        slides: 10,
+        badge: 'Hướng nghiệp 2026',
+        desc: 'Khám phá bản thân (Ikigai), xu hướng ngành nghề hot & lộ trình chọn trường.',
+        img: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+        gradient: 'from-navy-900 to-amber-900',
+        fontSerif: false,
+        bullets: ['Khám phá sở thích, năng lực qua mô hình Ikigai', 'Top nhóm ngành triển vọng trong kỷ nguyên số 2026', 'Lập kế hoạch học tập và rèn luyện kỹ năng từ sớm']
+      }
+    ];
+
+    const CATEGORIES = [
+      'Tất cả',
+      'Kinh Doanh & KTPL',
+      'Địa Lí & Môi Trường',
+      'Văn - Sử - Địa Phương',
+      'Khoa Học & Công Nghệ',
+      'Kỹ Năng & Đời Sống'
+    ];
+
+    // State
+    let shopConfig = loadStorage('minhvi_config_v1', DEFAULT_CONFIG);
+    let templates = loadStorage('minhvi_templates_v1', DEFAULT_TEMPLATES);
+    let activeCategory = 'Tất cả';
+    let searchQuery = '';
+    let currentPreviewTpl = null;
+    let currentSlideIdx = 0;
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveStorage(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (e) {
+        showToast('Bộ nhớ trình duyệt đã đầy (ảnh quá lớn), hãy dùng link ảnh nhé!');
+      }
+    }
+
+    function formatVND(num) {
+      return Number(num).toLocaleString('vi-VN') + 'đ';
+    }
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2800);
+    }
+
+    // Copy an toàn (tương thích iPhone & iFrame)
+    function copyTextSafe(text, msg = 'Đã sao chép!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('Hãy bôi đen và sao chép thủ công nhé!');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // 3. ÁP DỤNG CẤU HÌNH SHOP LÊN GIAO DIỆN
+    function applyShopConfig() {
+      const zalo = String(shopConfig.zalo).replace(/\D/g, '') || '0866949300';
+      const zaloUrl = `https://zalo.me/${zalo}`;
+
+      document.getElementById('header-zalo-text').textContent = zalo;
+      document.getElementById('header-zalo-btn').href = zaloUrl;
+      document.getElementById('floating-zalo').href = zaloUrl;
+      document.getElementById('floating-zalo-text').textContent = zalo;
+      document.getElementById('footer-zalo-link').href = zaloUrl;
+      document.getElementById('footer-zalo-link').textContent = zalo;
+      document.getElementById('btn-open-zalo-chat').href = zaloUrl;
+
+      document.querySelectorAll('.process-zalo-text, .reminder-zalo-text, .btn-zalo-text').forEach(el => {
+        el.textContent = zalo;
+      });
+
+      document.getElementById('price-display-5k').textContent = formatVND(shopConfig.price5k);
+      document.getElementById('price-display-7k').textContent = formatVND(shopConfig.price7k);
+      document.getElementById('radio-price-5k').textContent = `${formatVND(shopConfig.price5k)} / slide`;
+      document.getElementById('radio-price-7k').textContent = `${formatVND(shopConfig.price7k)} / slide`;
+      document.getElementById('footer-payment-text').textContent = shopConfig.payment;
+      document.getElementById('hero-tpl-count').textContent = templates.length;
+
+      updateOrderCalculation();
+    }
+
+    // 4. RENDER BỘ LỌC & KHO 15 MẪU SLIDE
+    function renderFilters() {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `
+          <button type="button" onclick="setCategory('${cat}')"
+            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all ${
+              active
+                ? 'bg-navy-900 text-gold-400 shadow-md'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderPortfolio();
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolio-grid');
+      const q = searchQuery.toLowerCase().trim();
+
+      const filtered = templates.filter(t => {
+        const matchCat = activeCategory === 'Tất cả' || t.category === activeCategory;
+        const matchSearch = !q ||
+          t.title.toLowerCase().includes(q) ||
+          t.category.toLowerCase().includes(q) ||
+          (t.desc && t.desc.toLowerCase().includes(q)) ||
+          (t.badge && t.badge.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-slate-50 rounded-3xl border border-dashed border-slate-300">
+            <p class="text-slate-600 font-semibold">Không tìm thấy mẫu slide phù hợp với "${searchQuery}".</p>
+            <button type="button" onclick="resetSearch()" class="mt-3 px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold">Xem tất cả mẫu</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(tpl => `
+        <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <!-- Ảnh bìa 16:9 có fallback gradient tinh tế -->
+            <div onclick="openPreview('${tpl.id}')" class="aspect-slide relative overflow-hidden cursor-pointer group bg-gradient-to-br ${tpl.gradient || 'from-navy-900 to-blue-800'}">
+              ${tpl.img ? `<img src="${tpl.img}" alt="${tpl.title}" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />` : ''}
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/35 to-transparent"></div>
+
+              <!-- Nhãn danh mục & số slide -->
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-navy-900/85 backdrop-blur text-gold-400 text-[10px] font-extrabold uppercase tracking-wider truncate">
+                  ${tpl.category}
+                </span>
+                <span class="shrink-0 px-2.5 py-1 rounded-lg bg-white/90 text-navy-900 text-[10px] font-extrabold">
+                  ${tpl.slides} Slide
+                </span>
+              </div>
+
+              <!-- Tiêu đề nổi trên bìa -->
+              <div class="absolute bottom-3 left-3 right-3 text-white">
+                ${tpl.badge ? `<span class="inline-block text-[10px] font-bold bg-gold-500 text-navy-950 px-2 py-0.5 rounded-md mb-1">${tpl.badge}</span>` : ''}
+                <h4 class="font-extrabold text-sm sm:text-base leading-snug line-clamp-2 ${tpl.fontSerif ? 'font-serif' : ''}">${tpl.title}</h4>
+              </div>
+            </div>
+
+            <!-- Mô tả -->
+            <div class="p-4">
+              <p class="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">${tpl.desc || 'Bố cục chuẩn trình chiếu 16:9, chữ to rõ dễ đọc.'}</p>
+            </div>
+          </div>
+
+          <!-- 2 Nút hành động -->
+          <div class="px-4 pb-4 pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+            <button type="button" onclick="openPreview('${tpl.id}')"
+              class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="eye" class="w-3.5 h-3.5 text-royal-600"></i>
+              <span>Xem Trước Slide</span>
+            </button>
+            <button type="button" onclick="orderTemplate('${tpl.id}')"
+              class="py-2.5 px-3 rounded-xl bg-navy-900 hover:bg-royal-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
+              <span>Đặt Mẫu Này</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function resetSearch() {
+      searchQuery = '';
+      activeCategory = 'Tất cả';
+      document.getElementById('search-input').value = '';
+      document.getElementById('btn-clear-search').classList.add('hidden');
+      renderFilters();
+      renderPortfolio();
+    }
+
+    // 5. MODAL XEM TRƯỚC 4 SLIDE TƯƠNG TÁC (HỖ TRỢ VUỐT)
+    function openPreview(tplId) {
+      const tpl = templates.find(t => t.id === tplId);
+      if (!tpl) return;
+      currentPreviewTpl = tpl;
+      currentSlideIdx = 0;
+
+      document.getElementById('modal-slide-cat').textContent = tpl.category;
+      document.getElementById('modal-slide-title').textContent = tpl.title;
+      document.getElementById('modal-slide-count').textContent = `${tpl.slides} slide`;
+
+      renderSlideStage();
+      const modal = document.getElementById('preview-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePreview() {
+      const modal = document.getElementById('preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderSlideStage() {
+      const tpl = currentPreviewTpl;
+      const stage = document.getElementById('slide-stage');
+      const fontClass = tpl.fontSerif ? 'font-serif' : 'font-sans';
+      const bullets = tpl.bullets || [
+        'Phân tích bối cảnh & mục tiêu chính của đề tài',
+        'Số liệu, hình ảnh minh họa sắc nét chuẩn 16:9',
+        'Đề xuất giải pháp & tổng kết ấn tượng'
+      ];
+
+      let html = '';
+      if (currentSlideIdx === 0) {
+        // SLIDE 1: BÌA TIÊU ĐỀ
+        html = `
+          <div class="w-full h-full relative bg-gradient-to-br ${tpl.gradient || 'from-navy-900 to-blue-800'} text-white p-5 sm:p-10 flex flex-col justify-between ${fontClass}">
+            ${tpl.img ? `<img src="${tpl.img}" onerror="this.style.display='none'" class="absolute inset-0 w-full h-full object-cover opacity-30" />` : ''}
+            <div class="relative z-10 flex justify-between items-center text-[10px] sm:text-xs text-gold-400 font-bold tracking-widest uppercase">
+              <span>${tpl.category}</span>
+              <span>SLIDE 01 / 04</span>
+            </div>
+            <div class="relative z-10 my-auto max-w-xl">
+              <div class="w-12 h-1.5 rounded-full bg-gold-400 mb-3"></div>
+              <h2 class="text-lg sm:text-3xl font-black leading-tight drop-shadow">${tpl.title}</h2>
+              <p class="mt-2 text-xs sm:text-base text-slate-200 line-clamp-2">${tpl.desc || ''}</p>
+            </div>
+            <div class="relative z-10 flex justify-between items-center text-[10px] sm:text-xs text-slate-300 border-t border-white/20 pt-2.5">
+              <span>MINH VĨ • PRESENTATION 2026</span>
+              <span>Tự tin – Sáng tạo – Chinh phục</span>
+            </div>
+          </div>
+        `;
+      } else if (currentSlideIdx === 1) {
+        // SLIDE 2: MỤC LỤC / GIỚI THIỆU NHÓM
+        html = `
+          <div class="w-full h-full bg-white text-navy-900 p-5 sm:p-9 flex flex-col justify-between ${fontClass}">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-2.5">
+              <h3 class="text-sm sm:text-2xl font-black text-navy-900">Mục Lục &amp; Giới Thiệu Nhóm</h3>
+              <span class="text-[10px] sm:text-xs font-extrabold px-2.5 py-1 rounded-full bg-blue-50 text-royal-600">SLIDE 02 / 04</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 my-auto">
+              ${bullets.map((b, i) => `
+                <div class="p-2.5 sm:p-4 rounded-xl bg-slate-50 border-t-4 border-royal-600 shadow-sm">
+                  <div class="text-sm sm:text-2xl font-black text-gold-600 mb-1">0${i + 1}</div>
+                  <p class="text-[10px] sm:text-sm font-bold text-navy-900 leading-snug">${b}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="flex items-center justify-between text-[10px] sm:text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-lg">
+              <span>Nhóm thực hiện: Thành viên 1 • Thành viên 2 • Thành viên 3</span>
+              <span class="font-bold text-royal-600">Chữ to rõ dễ đọc</span>
+            </div>
+          </div>
+        `;
+      } else if (currentSlideIdx === 2) {
+        // SLIDE 3: NỘI DUNG CHÍNH KÈM HÌNH ẢNH / SỐ LIỆU
+        html = `
+          <div class="w-full h-full bg-slate-50 text-navy-900 p-5 sm:p-9 flex flex-col justify-between ${fontClass}">
+            <div class="flex justify-between items-center">
+              <h3 class="text-sm sm:text-xl font-black text-navy-900">Nội Dung Trọng Tâm &amp; Số Liệu</h3>
+              <span class="text-[10px] sm:text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">SLIDE 03 / 04</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 sm:gap-5 items-center my-auto">
+              <div class="space-y-2 sm:space-y-3">
+                <div class="p-2.5 sm:p-3.5 rounded-xl bg-navy-900 text-white shadow">
+                  <div class="text-[10px] text-gold-400 font-bold uppercase">Điểm nhấn chính</div>
+                  <div class="text-xs sm:text-base font-extrabold mt-0.5">${bullets[0]}</div>
+                </div>
+                <p class="text-[10px] sm:text-xs text-slate-600 leading-relaxed">
+                  Bố cục chia cột khoa học, hạn chế chữ dài dòng giúp khán giả tập trung ngay từ giây đầu tiên.
+                </p>
+              </div>
+              <div class="bg-white p-2.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm">
+                <svg viewBox="0 0 200 105" class="w-full h-auto">
+                  <line x1="15" y1="90" x2="190" y2="90" stroke="#CBD5E1" stroke-width="2" />
+                  <rect x="28" y="55" width="24" height="35" rx="4" fill="#94A3B8" />
+                  <rect x="68" y="38" width="24" height="52" rx="4" fill="#3B82F6" />
+                  <rect x="108" y="22" width="24" height="68" rx="4" fill="#1D4ED8" />
+                  <rect x="148" y="10" width="24" height="80" rx="4" fill="#F59E0B" />
+                  <text x="40" y="102" font-size="8" text-anchor="middle" fill="#475569">Mục 1</text>
+                  <text x="80" y="102" font-size="8" text-anchor="middle" fill="#475569">Mục 2</text>
+                  <text x="120" y="102" font-size="8" text-anchor="middle" fill="#475569">Mục 3</text>
+                  <text x="160" y="102" font-size="8" text-anchor="middle" fill="#475569">Mục 4</text>
+                </svg>
+              </div>
+            </div>
+            <div class="text-[10px] sm:text-xs text-slate-400">Hỗ trợ tùy chỉnh 100% nội dung &amp; hình ảnh theo bài của bạn</div>
+          </div>
+        `;
+      } else {
+        // SLIDE 4: KẾT LUẬN & LỜI CẢM ƠN
+        html = `
+          <div class="w-full h-full bg-gradient-to-br from-navy-900 via-navy-800 to-royal-600 text-white p-6 sm:p-10 flex flex-col items-center justify-center text-center ${fontClass}">
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/20 text-gold-400 flex items-center justify-center mb-3">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <h2 class="text-xl sm:text-4xl font-black text-gold-400">Cảm Ơn Đã Lắng Nghe!</h2>
+            <p class="mt-2 text-xs sm:text-base text-slate-200 max-w-md">
+              Thích bố cục mẫu này? Bấm nút <strong>"Đặt Làm Giống Mẫu Này"</strong> bên dưới để chốt đơn ngay nhé!
+            </p>
+            <div class="mt-4 text-[10px] sm:text-xs text-blue-200 font-bold tracking-widest uppercase">
+              MINH VĨ • PRESENTATION 2026
+            </div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = html;
+
+      document.getElementById('slide-dots').innerHTML = [0, 1, 2, 3].map(idx => `
+        <button type="button" onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}"
+          class="h-2.5 rounded-full transition-all ${idx === currentSlideIdx ? 'w-7 bg-royal-600' : 'w-2.5 bg-slate-300 hover:bg-slate-400'}">
+        </button>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function goToSlide(idx) {
+      currentSlideIdx = (idx + 4) % 4;
+      renderSlideStage();
+    }
+
+    // Hỗ trợ vuốt cảm ứng trên điện thoại trong Modal Preview
+    let touchStartX = 0;
+    const stageEl = document.getElementById('slide-stage');
+    stageEl.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    stageEl.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        if (diff < 0) goToSlide(currentSlideIdx + 1);
+        else goToSlide(currentSlideIdx - 1);
+      }
+    }, { passive: true });
+
+    // Đặt mẫu từ Kho mẫu hoặc Modal
+    function orderTemplate(tplId) {
+      const tpl = templates.find(t => t.id === tplId);
+      if (!tpl) return;
+      closePreview();
+      document.getElementById('order-template-ref').value = tpl.title;
+      setSlideCount(tpl.slides);
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      showToast('Đã chọn mẫu slide vào form đặt hàng!');
+    }
+
+    // Chọn gói từ Bảng giá
+    function selectPackageAndScroll(pkgVal) {
+      const radio = document.querySelector(`input[name="pkg"][value="${pkgVal}"]`);
+      if (radio) radio.checked = true;
+      updateOrderCalculation();
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      showToast(pkgVal === 'pkg5k' ? 'Đã chọn Gói 5K/slide!' : 'Đã chọn Gói 7K/slide trọn gói!');
+    }
+
+    // 6. TÍNH TIỀN TỰ ĐỘNG (ĐƠN GIÁ × SỐ SLIDE)
+    function setSlideCount(val) {
+      const num = Math.max(1, Math.min(100, parseInt(val, 10) || 10));
+      document.getElementById('order-slides-num').value = num;
+      document.getElementById('order-slides-range').value = Math.min(40, Math.max(3, num));
+      updateOrderCalculation();
+    }
+
+    function updateOrderCalculation() {
+      const checkedPkg = document.querySelector('input[name="pkg"]:checked');
+      const is5k = checkedPkg && checkedPkg.value === 'pkg5k';
+      const unitPrice = is5k ? Number(shopConfig.price5k) : Number(shopConfig.price7k);
+      const pkgLabel = is5k ? 'Có nội dung sẵn' : 'Tìm nội dung & ảnh';
+      const qty = Math.max(1, parseInt(document.getElementById('order-slides-num').value, 10) || 10);
+      const total = unitPrice * qty;
+
+      document.getElementById('summary-pkg-label').textContent = pkgLabel;
+      document.getElementById('summary-unit-price').textContent = `${formatVND(unitPrice)} / slide`;
+      document.getElementById('summary-slide-qty').textContent = `${qty} slide`;
+      document.getElementById('summary-formula').textContent = `${formatVND(unitPrice)} × ${qty} slide`;
+      document.getElementById('summary-total').textContent = formatVND(total);
+
+      return { pkgLabel, unitPrice, qty, total };
+    }
+
+    // Submit Form -> Tự động Copy & Mở Modal Zalo
+    document.getElementById('order-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('customer-name').value.trim();
+      const topic = document.getElementById('order-topic').value.trim();
+      const refTpl = document.getElementById('order-template-ref').value.trim() || 'Không chọn sẵn';
+      const format = document.getElementById('order-format').value;
+      const hasVideo = document.getElementById('opt-has-video').checked;
+      const deadline = document.getElementById('order-deadline').value.trim() || 'Thỏa thuận';
+      const note = document.getElementById('order-note').value.trim() || 'Không có';
+      const calc = updateOrderCalculation();
+
+      const msg = [
+        `✨ ĐƠN ĐẶT SLIDE — MINH VĨ PRESENTATION 2026 ✨`,
+        `──────────────────────`,
+        `👤 Họ tên / Lớp: ${name}`,
+        `📌 Chủ đề: ${topic}`,
+        `🎨 Mẫu tham khảo: ${refTpl}`,
+        `📦 Gói dịch vụ: ${calc.pkgLabel} (${formatVND(calc.unitPrice)}/slide)`,
+        `📊 Số lượng: ${calc.qty} slide`,
+        `💻 Định dạng nhận: ${format}`,
+        `🎬 Chèn Video: ${hasVideo ? 'Có (Khách tự gửi video qua Zalo)' : 'Không'}`,
+        `⏰ Hạn chót nhận bài: ${deadline}`,
+        `📝 Ghi chú: ${note}`,
+        `──────────────────────`,
+        `💰 TẠM TÍNH: ${formatVND(calc.total)} (${formatVND(calc.unitPrice)} × ${calc.qty} slide)`,
+        `Shop nhận đơn giúp mình nhé!`
+      ].join('\n');
+
+      document.getElementById('zalo-order-text').value = msg;
+      copyTextSafe(msg, 'Đã sao chép đơn hàng! Bấm mở Zalo để dán gửi nhé.');
+
+      const modal = document.getElementById('zalo-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    // 7. QUẢN LÝ CHỦ SHOP (RENDER DANH SÁCH XÓA & THÊM MẪU)
+    function renderOwnerTemplateList() {
+      document.getElementById('owner-tpl-count').textContent = templates.length;
+      const list = document.getElementById('owner-tpl-list');
+      list.innerHTML = templates.map(t => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="min-w-0">
+            <div class="font-bold text-navy-900 truncate">${t.title}</div>
+            <div class="text-[11px] text-slate-500">${t.category} • ${t.slides} slide</div>
+          </div>
+          <button type="button" onclick="deleteTemplate('${t.id}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 font-bold">
+            Xóa
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function deleteTemplate(id) {
+      templates = templates.filter(t => t.id !== id);
+      saveStorage('minhvi_templates_v1', templates);
+      applyShopConfig();
+      renderPortfolio();
+      renderOwnerTemplateList();
+      showToast('Đã xóa mẫu slide!');
+    }
+
+    // 8. KHỞI TẠO SỰ KIỆN KHI TẢI TRANG
+    document.addEventListener('DOMContentLoaded', () => {
+      applyShopConfig();
+      renderFilters();
+      renderPortfolio();
+      lucide.createIcons();
+
+      // Menu Mobile
+      const mobileMenu = document.getElementById('mobile-menu');
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+      // Tìm kiếm mẫu
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('btn-clear-search');
+      searchInput.addEventListener('input', e => {
+        searchQuery = e.target.value;
+        clearBtn.classList.toggle('hidden', !searchQuery);
+        renderPortfolio();
+      });
+      clearBtn.addEventListener('click', resetSearch);
+
+      // Đồng bộ thanh trượt & nút +/- số slide
+      document.getElementById('order-slides-range').addEventListener('input', e => setSlideCount(e.target.value));
+      document.getElementById('order-slides-num').addEventListener('input', e => {
+        const val = parseInt(e.target.value, 10);
+        if (!isNaN(val) && val > 0) {
+          document.getElementById('order-slides-range').value = Math.min(40, Math.max(3, val));
+          updateOrderCalculation();
+        }
+      });
+      document.getElementById('btn-slide-minus').addEventListener('click', () => {
+        setSlideCount((parseInt(document.getElementById('order-slides-num').value, 10) || 10) - 1);
+      });
+      document.getElementById('btn-slide-plus').addEventListener('click', () => {
+        setSlideCount((parseInt(document.getElementById('order-slides-num').value, 10) || 10) + 1);
+      });
+
+      // Radio chọn gói
+      document.querySelectorAll('input[name="pkg"]').forEach(r => r.addEventListener('change', updateOrderCalculation));
+
+      // Checkbox Video -> Hiện nhắc nhở
+      document.getElementById('opt-has-video').addEventListener('change', e => {
+        document.getElementById('video-reminder-box').classList.toggle('hidden', !e.target.checked);
+      });
+
+      // Modal Preview
+      document.getElementById('btn-close-preview').addEventListener('click', closePreview);
+      document.getElementById('btn-prev-slide').addEventListener('click', () => goToSlide(currentSlideIdx - 1));
+      document.getElementById('btn-next-slide').addEventListener('click', () => goToSlide(currentSlideIdx + 1));
+      document.getElementById('btn-order-this-template').addEventListener('click', () => {
+        if (currentPreviewTpl) orderTemplate(currentPreviewTpl.id);
+      });
+
+      // Modal Zalo
+      document.getElementById('btn-close-zalo').addEventListener('click', () => {
+        document.getElementById('zalo-modal').classList.add('hidden');
+        document.getElementById('zalo-modal').classList.remove('flex');
+      });
+      document.getElementById('btn-copy-order-again').addEventListener('click', () => {
+        copyTextSafe(document.getElementById('zalo-order-text').value, 'Đã sao chép lại nội dung đơn!');
+      });
+
+      // Copy thanh toán ở Footer
+      document.getElementById('btn-copy-payment').addEventListener('click', () => {
+        copyTextSafe(shopConfig.payment, 'Đã sao chép thông tin thanh toán!');
+      });
+
+      // Modal Chủ Shop
+      const ownerModal = document.getElementById('owner-modal');
+      document.getElementById('btn-open-owner').addEventListener('click', () => {
+        document.getElementById('owner-zalo').value = shopConfig.zalo;
+        document.getElementById('owner-price-5k').value = shopConfig.price5k;
+        document.getElementById('owner-price-7k').value = shopConfig.price7k;
+        document.getElementById('owner-payment').value = shopConfig.payment;
+        renderOwnerTemplateList();
+        ownerModal.classList.remove('hidden');
+        ownerModal.classList.add('flex');
+      });
+      document.getElementById('btn-close-owner').addEventListener('click', () => {
+        ownerModal.classList.add('hidden');
+        ownerModal.classList.remove('flex');
+      });
+
+      // Lưu cài đặt Shop
+      document.getElementById('btn-save-owner').addEventListener('click', () => {
+        shopConfig = {
+          zalo: document.getElementById('owner-zalo').value.trim() || DEFAULT_CONFIG.zalo,
+          price5k: parseInt(document.getElementById('owner-price-5k').value, 10) || 5000,
+          price7k: parseInt(document.getElementById('owner-price-7k').value, 10) || 7000,
+          payment: document.getElementById('owner-payment').value.trim() || DEFAULT_CONFIG.payment
+        };
+        saveStorage('minhvi_config_v1', shopConfig);
+        applyShopConfig();
+        showToast('Đã lưu cài đặt Shop thành công!');
+      });
+
+      // Thêm mẫu slide mới (hỗ trợ tải ảnh từ máy hoặc link ảnh)
+      document.getElementById('btn-add-tpl').addEventListener('click', () => {
+        const title = document.getElementById('new-tpl-title').value.trim();
+        if (!title) {
+          showToast('Vui lòng nhập tên mẫu slide!');
+          return;
+        }
+        const cat = document.getElementById('new-tpl-cat').value;
+        const slides = parseInt(document.getElementById('new-tpl-slides').value, 10) || 10;
+        const desc = document.getElementById('new-tpl-desc').value.trim() || 'Mẫu thiết kế mới cập nhật — Bố cục hiện đại, chuẩn trình chiếu 16:9.';
+        const imgUrl = document.getElementById('new-tpl-img-url').value.trim();
+        const fileInput = document.getElementById('new-tpl-img-file');
+
+        const finalizeAdd = (finalImg) => {
+          templates.unshift({
+            id: 'mv-' + Date.now(),
+            title,
+            category: cat,
+            slides,
+            badge: 'Mẫu Mới',
+            desc,
+            img: finalImg,
+            gradient: 'from-navy-900 to-royal-600',
+            fontSerif: false
+          });
+          saveStorage('minhvi_templates_v1', templates);
+          document.getElementById('new-tpl-title').value = '';
+          document.getElementById('new-tpl-desc').value = '';
+          document.getElementById('new-tpl-img-url').value = '';
+          fileInput.value = '';
+          applyShopConfig();
+          resetSearch();
+          renderOwnerTemplateList();
+          showToast('Đã thêm mẫu slide mới lên trang web!');
+        };
+
+        if (fileInput.files && fileInput.files[0]) {
+          const reader = new FileReader();
+          reader.onload = ev => finalizeAdd(ev.target.result);
+          reader.readAsDataURL(fileInput.files[0]);
+        } else {
+          finalizeAdd(imgUrl);
+        }
+      });
+
+      // Khôi phục 15 mẫu mặc định
+      document.getElementById('btn-reset-default').addEventListener('click', () => {
+        shopConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        templates = JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
+        saveStorage('minhvi_config_v1', shopConfig);
+        saveStorage('minhvi_templates_v1', templates);
+        applyShopConfig();
+        resetSearch();
+        renderOwnerTemplateList();
+        showToast('Đã khôi phục 15 mẫu mặc định!');
+      });
+    });
+  </script>
+</body>
+</html>
